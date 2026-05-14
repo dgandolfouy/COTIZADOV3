@@ -1,0 +1,18 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    // Helper functions
+    function isAuthenticated() {
+      return request.auth != null;
+    }
+
+    match /clientes/{clienteId} {
+      allow read: if isAuthenticated();
+      allow write: if false; // Only via admin/import
+    }
+
+    match /quotes/{quoteId} {
+      allow read, write: if isAuthenticated();
+    }
+  }
+}

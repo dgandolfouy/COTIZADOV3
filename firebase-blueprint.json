@@ -1,0 +1,42 @@
+{
+  "entities": {
+    "Cliente": {
+      "title": "Cliente",
+      "description": "Información básica del cliente extraída del Excel.",
+      "type": "object",
+      "properties": {
+        "codigo": { "type": "string", "description": "Código numérico del cliente" },
+        "nombre": { "type": "string", "description": "Nombre o Razón Social" }
+      },
+      "required": ["codigo", "nombre"]
+    },
+    "Quote": {
+      "title": "Cotización",
+      "description": "Datos de una cotización completa.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "fechaSolicitud": { "type": "string", "format": "date-time" },
+        "vendedorId": { "type": "string" },
+        "cliente": { "type": "string" },
+        "estadoCliente": { "type": "string" },
+        "potencialCliente": { "type": "number" },
+        "condicionPago": { "type": "string" },
+        "estado": { "type": "string" },
+        "moneda": { "type": "string" },
+        "items": { "type": "array" }
+      },
+      "required": ["fechaSolicitud", "vendedorId", "cliente", "estado"]
+    }
+  },
+  "firestore": {
+    "/clientes/{clienteId}": {
+      "schema": "Cliente",
+      "description": "Colección de clientes importados"
+    },
+    "/quotes/{quoteId}": {
+      "schema": "Quote",
+      "description": "Colección de cotizaciones"
+    }
+  }
+}
